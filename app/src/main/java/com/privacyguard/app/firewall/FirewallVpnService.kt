@@ -308,11 +308,7 @@ class FirewallVpnService : VpnService() {
 
     private fun goForeground(notification: Notification) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            try {
-                ServiceCompat.startForeground(this, Notifications.ID_FIREWALL, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
-            } catch (_: Exception) {
-                ServiceCompat.startForeground(this, Notifications.ID_FIREWALL, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-            }
+            ServiceCompat.startForeground(this, Notifications.ID_FIREWALL, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         } else {
             startForeground(Notifications.ID_FIREWALL, notification)
         }

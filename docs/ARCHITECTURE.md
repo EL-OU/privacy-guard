@@ -85,7 +85,7 @@ Design goal: real per-app blocking without root, without forwarding anyone's tra
 6. `onRevoke()` (another VPN took the slot, or the user revoked consent) disables the setting and notifies.
    Boot and always-on restarts are supported (`SUPPORTS_ALWAYS_ON`, `BootReceiver`).
 
-Foreground service type is `systemExempted` (VPN apps) with a `specialUse` fallback, as required on Android 14+.
+Foreground service type is `specialUse` (declared with a subtype explanation), as required on Android 14+.
 
 ## Monitoring
 

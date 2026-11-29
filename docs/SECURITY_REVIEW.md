@@ -18,7 +18,7 @@
 |---|---|---|
 | `QUERY_ALL_PACKAGES` | Enumerate installed apps (core purpose) | App list never leaves the device; no network permission |
 | `ACCESS_NETWORK_STATE` | Wi-Fi vs mobile rules | Read-only |
-| `FOREGROUND_SERVICE`, `…_SYSTEM_EXEMPTED`, `…_SPECIAL_USE` | Keep the firewall running | Visible ongoing notification |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Keep the firewall running | Visible ongoing notification |
 | `POST_NOTIFICATIONS` | Alerts | Optional; requested from Settings |
 | `RECEIVE_BOOT_COMPLETED` | Re-arm checks / firewall | Starts the VPN only if the user enabled it and consent is still valid |
 | `REQUEST_DELETE_PACKAGES` | Open the system uninstall dialog | The user always confirms in the system UI |

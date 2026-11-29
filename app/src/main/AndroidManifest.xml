@@ -18,7 +18,6 @@
 
     <!-- Firewall runs as a foreground VPN service. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <!-- Alerts for suspicious permission changes and risky new installs. -->
@@ -62,7 +61,7 @@
         <service
             android:name=".firewall.FirewallVpnService"
             android:exported="true"
-            android:foregroundServiceType="systemExempted|specialUse"
+            android:foregroundServiceType="specialUse"
             android:permission="android.permission.BIND_VPN_SERVICE">
             <intent-filter>
                 <action android:name="android.net.VpnService" />
