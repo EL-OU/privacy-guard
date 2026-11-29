@@ -18,11 +18,13 @@ import com.privacyguard.app.ui.theme.PrivacyGuardTheme
 class MainActivity : AppCompatActivity() {
 
     private var pendingPackage by mutableStateOf<String?>(null)
+    private var pendingRoute by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         pendingPackage = intent?.getStringExtra(EXTRA_PACKAGE)
+        pendingRoute = intent?.getStringExtra(EXTRA_ROUTE)
         val settings = appContainer.settings
 
         setContent {
@@ -31,7 +33,11 @@ class MainActivity : AppCompatActivity() {
                 if (!s.consentAccepted) {
                     ConsentScreen(onAccept = { settings.update { it.copy(consentAccepted = true) } })
                 } else {
-                    PrivacyGuardRoot(openPackage = pendingPackage, onPackageOpened = { pendingPackage = null })
+                    PrivacyGuardRoot(
+                        openPackage = pendingPackage,
+                        openRoute = pendingRoute,
+                        onOpened = { pendingPackage = null; pendingRoute = null },
+                    )
                 }
             }
         }
@@ -40,9 +46,12 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(EXTRA_PACKAGE)?.let { pendingPackage = it }
+        intent.getStringExtra(EXTRA_ROUTE)?.let { pendingRoute = it }
     }
 
     companion object {
         const val EXTRA_PACKAGE = "com.privacyguard.app.extra.PACKAGE"
+        const val EXTRA_ROUTE = "com.privacyguard.app.extra.ROUTE"
+        const val ROUTE_ALERTS = "alerts"
     }
 }

@@ -134,6 +134,7 @@ Layouts use Compose's automatic RTL mirroring; directional icons use `Icons.Auto
 
 ## Documentation
 
+- Wardrion character: `ui/components/Wardrion.kt` (moods: calm, guarding, alert, scanning, cheer, sleeping). Alerts: `monitor/AlertCenter.kt`.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — layers, data flow, firewall design, scoring model
 - [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md) — every feature classified by what Android allows
 - [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md) — threat model, permissions justification, data handling, test plan

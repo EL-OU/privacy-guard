@@ -79,6 +79,30 @@ data class AppEvent(
     }
 }
 
+/** In-app alert inbox. Text is rendered at display time so it follows the current language. */
+@Entity(tableName = "alerts", indices = [Index("timestamp")])
+data class AlertEntry(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val timestamp: Long = System.currentTimeMillis(),
+    val type: String,
+    val packageName: String? = null,
+    val label: String? = null,
+    val detail: String? = null,
+    val severity: String = WARN,
+    val isRead: Boolean = false,
+) {
+    companion object {
+        const val PERMISSION_GAINED = "PERMISSION_GAINED"
+        const val SPECIAL_ACCESS = "SPECIAL_ACCESS"
+        const val RISKY_INSTALL = "RISKY_INSTALL"
+        const val RISK_RISING = "RISK_RISING"
+        const val FIREWALL_STOPPED = "FIREWALL_STOPPED"
+        const val INFO = "INFO"
+        const val WARN = "WARN"
+        const val DANGER = "DANGER"
+    }
+}
+
 /** Trusted and excluded application lists. */
 @Entity(tableName = "app_lists", primaryKeys = ["packageName", "listType"])
 data class AppListEntry(

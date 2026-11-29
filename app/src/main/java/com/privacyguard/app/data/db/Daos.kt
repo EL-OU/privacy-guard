@@ -51,6 +51,9 @@ interface MonitorDao {
     @Query("SELECT * FROM audit_records ORDER BY timestamp DESC LIMIT :limit")
     fun observeAudits(limit: Int): Flow<List<AuditRecord>>
 
+    @Query("SELECT * FROM audit_records ORDER BY timestamp DESC LIMIT 1")
+    suspend fun latestAudit(): AuditRecord?
+
     @Query("SELECT * FROM permission_snapshots")
     suspend fun snapshots(): List<PermissionSnapshot>
 
@@ -95,6 +98,27 @@ interface MonitorDao {
 
     @Query("DELETE FROM app_events")
     suspend fun clearEvents()
+}
+
+@Dao
+interface AlertDao {
+    @Insert
+    suspend fun insert(alert: AlertEntry): Long
+
+    @Query("SELECT * FROM alerts ORDER BY timestamp DESC LIMIT :limit")
+    fun observe(limit: Int): Flow<List<AlertEntry>>
+
+    @Query("SELECT COUNT(*) FROM alerts WHERE isRead = 0")
+    fun observeUnread(): Flow<Int>
+
+    @Query("UPDATE alerts SET isRead = 1 WHERE isRead = 0")
+    suspend fun markAllRead()
+
+    @Query("DELETE FROM alerts")
+    suspend fun clear()
+
+    @Query("DELETE FROM alerts WHERE timestamp < :before")
+    suspend fun prune(before: Long)
 }
 
 @Dao

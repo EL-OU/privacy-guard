@@ -56,6 +56,8 @@ import com.privacyguard.app.ui.components.PgCard
 import com.privacyguard.app.ui.components.RiskBadge
 import com.privacyguard.app.ui.components.ScreenScaffold
 import com.privacyguard.app.ui.components.SectionHeader
+import com.privacyguard.app.ui.components.WardrionMood
+import com.privacyguard.app.ui.components.WardrionSays
 import com.privacyguard.app.ui.theme.PgColors
 import com.privacyguard.app.ui.theme.color
 import com.privacyguard.app.ui.util.SystemIntents
@@ -101,15 +103,24 @@ fun ScannerScreen(vm: AppsViewModel, onOpenApp: (String) -> Unit, onOpenHistory:
 
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
+                val audit = lastAudit
+                val mood = when {
+                    running -> WardrionMood.SCANNING
+                    audit == null -> WardrionMood.CALM
+                    review.isEmpty() -> WardrionMood.CHEER
+                    else -> WardrionMood.ALERT
+                }
+                val message = when {
+                    running -> stringResource(R.string.msg_scanning)
+                    audit == null -> stringResource(R.string.msg_scan_intro)
+                    review.isEmpty() -> stringResource(R.string.msg_scan_done_clear)
+                    else -> stringResource(R.string.msg_scan_done_issues, review.size)
+                }
                 PgCard {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconBubble(Icons.Outlined.Policy, MaterialTheme.colorScheme.primary, 48.dp)
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.scanner_title), style = MaterialTheme.typography.titleMedium)
-                            Text(stringResource(R.string.scanner_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
+                    WardrionSays(mood, message, size = 110.dp)
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.scanner_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.scanner_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(12.dp))
                     if (running) LinearProgressIndicator(Modifier.fillMaxWidth())
                     else Button(onClick = { vm.runAudit() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.start_scan)) }

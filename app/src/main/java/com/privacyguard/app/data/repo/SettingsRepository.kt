@@ -17,6 +17,7 @@ data class AppSettings(
     val scanIntervalHours: Int = 12,
     val includeSystemApps: Boolean = false,
     val vpnExplained: Boolean = false,
+    val notificationsAsked: Boolean = false,
 )
 
 class SettingsRepository(context: Context) {
@@ -44,6 +45,7 @@ class SettingsRepository(context: Context) {
             scanIntervalHours = prefs.getInt(K_INTERVAL, d.scanIntervalHours),
             includeSystemApps = prefs.getBoolean(K_SYSTEM, d.includeSystemApps),
             vpnExplained = prefs.getBoolean(K_VPN_EXPLAINED, d.vpnExplained),
+            notificationsAsked = prefs.getBoolean(K_NOTIF_ASKED, d.notificationsAsked),
         )
     }
 
@@ -58,6 +60,7 @@ class SettingsRepository(context: Context) {
             .putInt(K_INTERVAL, s.scanIntervalHours)
             .putBoolean(K_SYSTEM, s.includeSystemApps)
             .putBoolean(K_VPN_EXPLAINED, s.vpnExplained)
+            .putBoolean(K_NOTIF_ASKED, s.notificationsAsked)
             .apply()
     }
 
@@ -71,5 +74,6 @@ class SettingsRepository(context: Context) {
         const val K_INTERVAL = "scan_interval_hours"
         const val K_SYSTEM = "include_system"
         const val K_VPN_EXPLAINED = "vpn_explained"
+        const val K_NOTIF_ASKED = "notifications_asked"
     }
 }

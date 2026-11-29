@@ -49,6 +49,7 @@ import com.privacyguard.app.ui.MonitorViewModel
 import com.privacyguard.app.ui.UsagePeriod
 import com.privacyguard.app.ui.components.AppIcon
 import com.privacyguard.app.ui.components.EmptyState
+import com.privacyguard.app.ui.components.WardrionMood
 import com.privacyguard.app.ui.components.LoadingBox
 import com.privacyguard.app.ui.components.PgCard
 import com.privacyguard.app.ui.components.RiskBadge
@@ -86,7 +87,7 @@ fun FirewallLogScreen(vm: FirewallViewModel, onBack: () -> Unit) {
         }
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Text(stringResource(R.string.log_explanation), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            if (list.isEmpty()) item { EmptyState(stringResource(R.string.no_blocked_attempts)) }
+            if (list.isEmpty()) item { EmptyState(stringResource(R.string.no_blocked_attempts), mood = WardrionMood.SLEEPING) }
             items(list, key = { it.id }) { e ->
                 PgCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {

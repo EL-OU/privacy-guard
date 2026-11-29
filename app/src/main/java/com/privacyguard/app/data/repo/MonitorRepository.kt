@@ -13,6 +13,7 @@ import com.privacyguard.app.domain.PermissionCatalog
 import com.privacyguard.app.domain.RiskEngine
 import com.privacyguard.app.domain.RiskLevel
 import com.privacyguard.app.domain.SnapshotData
+import com.privacyguard.app.domain.SpecialTokens
 import androidx.room.withTransaction
 
 class MonitorRepository(private val db: AppDatabase) {
@@ -31,7 +32,7 @@ class MonitorRepository(private val db: AppDatabase) {
         val previous = dao.snapshots().associate {
             it.packageName to SnapshotData(it.packageName, it.label, it.versionCode, it.granted.toPermissionSet())
         }
-        val current = apps.map { SnapshotData(it.packageName, it.label, it.versionCode, it.grantedPermissions) }
+        val current = apps.map { SnapshotData(it.packageName, it.label, it.versionCode, it.grantedPermissions + SpecialTokens.of(it.special)) }
         val diff = if (previous.isEmpty()) DiffResult.EMPTY else ChangeDetector.diff(previous, current)
 
         db.withTransaction {
@@ -55,6 +56,8 @@ class MonitorRepository(private val db: AppDatabase) {
         }
         return diff
     }
+
+    suspend fun latestAudit(): AuditRecord? = dao.latestAudit()
 
     suspend fun recordAudit(reports: List<AppReport>): AuditRecord {
         val counts = reports.groupingBy { it.risk.level }.eachCount()

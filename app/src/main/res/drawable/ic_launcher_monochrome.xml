@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wardrion, guardian of the digital realm. Generated from the same geometry as ui/components/Wardrion.kt -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.55" android:scaleY="0.55" android:translateX="-1" android:translateY="16">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:strokeLineJoin="round" android:pathData="M100,36 C132,36 150,62 150,96 C150,112 156,120 162,128 L38,128 C44,120 50,112 50,96 C50,62 68,36 100,36 Z" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:pathData="M80,46 Q72,30 66,14 M71,31 Q60,29 53,21 M68,22 Q74,16 77,9 M120,46 Q128,30 134,14 M129,31 Q140,29 147,21 M132,22 Q126,16 123,9" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:pathData="M68,93 a32,25 0 1,0 64,0 a32,25 0 1,0 -64,0 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M79,92 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M107,92 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M100,45 L106,53 L100,61 L94,53 Z" />
+    </group>
+</vector>

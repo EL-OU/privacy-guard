@@ -114,11 +114,11 @@ fun PgCard(
     val m = modifier.fillMaxWidth()
     val colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
     if (onClick != null) {
-        ElevatedCard(onClick = onClick, modifier = m, colors = colors, shape = RoundedCornerShape(18.dp)) {
+        ElevatedCard(onClick = onClick, modifier = m, colors = colors, shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.padding(16.dp), content = content)
         }
     } else {
-        ElevatedCard(modifier = m, colors = colors, shape = RoundedCornerShape(18.dp)) {
+        ElevatedCard(modifier = m, colors = colors, shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.padding(16.dp), content = content)
         }
     }
@@ -198,8 +198,10 @@ fun LoadingBox(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun EmptyState(text: String, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+fun EmptyState(text: String, modifier: Modifier = Modifier, mood: WardrionMood = WardrionMood.CALM) {
+    Column(modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Wardrion(mood, size = 88.dp)
+        Spacer(Modifier.height(8.dp))
         Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

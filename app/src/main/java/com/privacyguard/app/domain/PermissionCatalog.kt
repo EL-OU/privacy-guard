@@ -57,6 +57,25 @@ object Perm {
     const val PACKAGE_USAGE_STATS = "android.permission.PACKAGE_USAGE_STATS"
 }
 
+/**
+ * Pseudo-permissions stored in snapshots so that newly enabled special access
+ * (accessibility, notification access, device admin) is detected like a permission change.
+ */
+object SpecialTokens {
+    const val PREFIX = "wardrion.special."
+    const val ACCESSIBILITY = PREFIX + "ACCESSIBILITY"
+    const val NOTIFICATION_LISTENER = PREFIX + "NOTIFICATION_LISTENER"
+    const val DEVICE_ADMIN = PREFIX + "DEVICE_ADMIN"
+
+    fun isToken(p: String) = p.startsWith(PREFIX)
+
+    fun of(s: SpecialAccess): Set<String> = buildSet {
+        if (s.accessibilityEnabled) add(ACCESSIBILITY)
+        if (s.notificationListenerEnabled) add(NOTIFICATION_LISTENER)
+        if (s.deviceAdminActive) add(DEVICE_ADMIN)
+    }
+}
+
 object PermissionCatalog {
 
     private val groups: Map<String, PermissionGroup> = buildMap {
@@ -106,7 +125,7 @@ object PermissionCatalog {
 
     /** Sensitive permissions trigger change alerts when newly granted. */
     fun isSensitive(permission: String): Boolean =
-        permission in groups && permission != Perm.POST_NOTIFICATIONS
+        SpecialTokens.isToken(permission) || (permission in groups && permission != Perm.POST_NOTIFICATIONS)
 
     fun shortName(permission: String): String = permission.substringAfterLast('.')
 }

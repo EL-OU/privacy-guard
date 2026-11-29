@@ -216,6 +216,11 @@ enum class UsagePeriod(val ms: Long) { DAY(24L * 3600_000), WEEK(7L * 24 * 3600_
 data class UsageRow(val uid: Int, val label: String, val packageName: String?, val usage: UidNetworkUsage)
 
 class MonitorViewModel(private val c: AppContainer) : ViewModel() {
+    val alerts = c.alerts.alerts.state(this, null)
+    val unreadAlerts: StateFlow<Int> = c.alerts.unreadCount.state(this, 0)
+    fun markAlertsRead() = c.appScope.launch { c.alerts.markAllRead() }
+    fun clearAlerts() = viewModelScope.launch { c.alerts.clear() }
+
     val audits = c.monitorRepository.audits.state(this, null)
     val permissionChanges = c.monitorRepository.permissionChanges.state(this, null)
     val appEvents = c.monitorRepository.appEvents.state(this, null)
@@ -295,6 +300,7 @@ class SettingsViewModel(private val c: AppContainer, private val app: PrivacyGua
     }
 
     fun acceptConsent() = c.settings.update { it.copy(consentAccepted = true) }
+    fun markNotificationsAsked() = c.settings.update { it.copy(notificationsAsked = true) }
 
     suspend fun export(uri: Uri, json: Boolean): Boolean = withContext(Dispatchers.IO) {
         runCatching {

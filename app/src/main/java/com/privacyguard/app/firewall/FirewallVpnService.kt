@@ -14,6 +14,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.privacyguard.app.R
 import com.privacyguard.app.appContainer
+import com.privacyguard.app.data.db.AlertEntry
 import com.privacyguard.app.data.db.FirewallRule
 import com.privacyguard.app.firewall.packet.DnsBlockResponder
 import com.privacyguard.app.firewall.packet.DnsParser
@@ -288,8 +289,11 @@ class FirewallVpnService : VpnService() {
 
     /** Called when the user revokes VPN consent or another VPN app takes over the VPN slot. */
     override fun onRevoke() {
-        appContainer.settings.update { it.copy(firewallEnabled = false) }
-        Notifications.firewallRevoked(this)
+        val c = appContainer
+        c.settings.update { it.copy(firewallEnabled = false) }
+        c.appScope.launch {
+            c.alerts.raise(AlertEntry(type = AlertEntry.FIREWALL_STOPPED, severity = AlertEntry.DANGER))
+        }
         shutdown()
         super.onRevoke()
     }
@@ -324,7 +328,8 @@ class FirewallVpnService : VpnService() {
             },
         )
         return NotificationCompat.Builder(this, Notifications.CHANNEL_FIREWALL)
-            .setSmallIcon(R.drawable.ic_shield)
+            .setSmallIcon(R.drawable.ic_stat_wardrion)
+            .setColor(androidx.core.content.ContextCompat.getColor(this, R.color.teal_500))
             .setContentTitle(getString(R.string.fw_notification_title))
             .setContentText(getString(R.string.fw_notification_text, blocked, network))
             .setContentIntent(Notifications.openAppIntent(this))

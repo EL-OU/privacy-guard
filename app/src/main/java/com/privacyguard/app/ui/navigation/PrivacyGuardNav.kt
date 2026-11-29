@@ -15,7 +15,15 @@ import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.privacyguard.app.ui.components.Wardrion
+import com.privacyguard.app.ui.components.WardrionMood
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -44,6 +52,7 @@ import com.privacyguard.app.ui.FirewallViewModel
 import com.privacyguard.app.ui.MonitorViewModel
 import com.privacyguard.app.ui.PgViewModels
 import com.privacyguard.app.ui.SettingsViewModel
+import com.privacyguard.app.ui.screens.AlertsScreen
 import com.privacyguard.app.ui.screens.AppDetailScreen
 import com.privacyguard.app.ui.screens.AppListsScreen
 import com.privacyguard.app.ui.screens.AppsScreen
@@ -68,6 +77,7 @@ object Routes {
     const val NETWORK = "network"
     const val HISTORY = "history"
     const val LISTS = "lists"
+    const val ALERTS = "alerts"
 
     fun appDetail(pkg: String) = "app/${Uri.encode(pkg)}"
     fun apps(filter: String?) = if (filter == null) APPS else "$APPS?filter=$filter"
@@ -85,7 +95,7 @@ enum class TopDestination(val route: String, @StringRes val label: Int, val icon
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PrivacyGuardRoot(openPackage: String?, onPackageOpened: () -> Unit) {
+fun PrivacyGuardRoot(openPackage: String?, openRoute: String?, onOpened: () -> Unit) {
     val nav = rememberNavController()
     val appsVm: AppsViewModel = viewModel(factory = PgViewModels.Factory)
     val firewallVm: FirewallViewModel = viewModel(factory = PgViewModels.Factory)
@@ -96,12 +106,16 @@ fun PrivacyGuardRoot(openPackage: String?, onPackageOpened: () -> Unit) {
     val currentBase = backStack?.destination?.route?.substringBefore('?')
     val showBar = TopDestination.entries.any { it.route == currentBase }
 
-    LaunchedEffect(openPackage) {
-        if (openPackage != null) {
-            nav.navigate(Routes.appDetail(openPackage))
-            onPackageOpened()
+    LaunchedEffect(openPackage, openRoute) {
+        when {
+            openPackage != null -> nav.navigate(Routes.appDetail(openPackage))
+            openRoute == Routes.ALERTS -> nav.navigate(Routes.ALERTS)
+            else -> return@LaunchedEffect
         }
+        onOpened()
     }
+
+    NotificationPermissionPrompt(settingsVm)
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
@@ -134,6 +148,9 @@ fun PrivacyGuardRoot(openPackage: String?, onPackageOpened: () -> Unit) {
             composable(Routes.DASHBOARD) {
                 DashboardScreen(
                     vm = appsVm,
+                    monitor = monitorVm,
+                    onOpenPermissions = { nav.navigateTop(Routes.PERMISSIONS) },
+                    onOpenAlerts = { nav.navigate(Routes.ALERTS) },
                     onOpenGroup = { nav.navigateTop(Routes.permissions(it)) },
                     onOpenApps = { nav.navigateTop(Routes.apps(it)) },
                     onOpenApp = openApp,
@@ -174,6 +191,7 @@ fun PrivacyGuardRoot(openPackage: String?, onPackageOpened: () -> Unit) {
             composable(Routes.FIREWALL_LOG) { FirewallLogScreen(firewallVm, onBack = { nav.popBackStack() }) }
             composable(Routes.NETWORK) { NetworkMonitorScreen(monitorVm, onBack = { nav.popBackStack() }, onOpenApp = openApp) }
             composable(Routes.HISTORY) { HistoryScreen(monitorVm, onBack = { nav.popBackStack() }, onOpenApp = openApp) }
+            composable(Routes.ALERTS) { AlertsScreen(monitorVm, onBack = { nav.popBackStack() }, onOpenApp = openApp) }
             composable(Routes.LISTS) { AppListsScreen(monitorVm, onBack = { nav.popBackStack() }, onOpenApp = openApp) }
         }
     }
@@ -187,4 +205,30 @@ private fun NavHostController.navigateTop(route: String) {
         launchSingleTop = true
         restoreState = !hasArgs
     }
+}
+
+/** Android 13+: Wardrion explains why it wants to notify you, then the system asks once. */
+@Composable
+private fun NotificationPermissionPrompt(settingsVm: SettingsViewModel) {
+    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) return
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val settings by settingsVm.settings.collectAsStateWithLifecycle()
+    val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+        context, android.Manifest.permission.POST_NOTIFICATIONS,
+    ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    if (granted || settings.notificationsAsked) return
+    AlertDialog(
+        onDismissRequest = { settingsVm.markNotificationsAsked() },
+        icon = { Wardrion(WardrionMood.CALM, size = 96.dp) },
+        title = { Text(stringResource(R.string.notif_permission_title)) },
+        text = { Text(stringResource(R.string.notif_permission_text)) },
+        confirmButton = {
+            TextButton(onClick = {
+                settingsVm.markNotificationsAsked()
+                launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }) { Text(stringResource(R.string.allow)) }
+        },
+        dismissButton = { TextButton(onClick = { settingsVm.markNotificationsAsked() }) { Text(stringResource(R.string.not_now)) } },
+    )
 }

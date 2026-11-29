@@ -14,22 +14,29 @@ import com.privacyguard.app.data.repo.ThemeMode
 import com.privacyguard.app.domain.RiskLevel
 
 object PgColors {
-    val Navy950 = Color(0xFF060E1C)
-    val Navy900 = Color(0xFF0A1628)
-    val Navy800 = Color(0xFF111F36)
-    val Navy700 = Color(0xFF1A2C4A)
-    val Navy600 = Color(0xFF243A5E)
-    val Blue500 = Color(0xFF3D8BFF)
-    val Blue300 = Color(0xFF8DB9FF)
-    val Blue700 = Color(0xFF1F5FCC)
-    val Green400 = Color(0xFF2ED3A0)
-    val Green700 = Color(0xFF0E8F6A)
-    val Amber = Color(0xFFFFB547)
-    val Orange = Color(0xFFFF8A3D)
-    val Red = Color(0xFFFF5C6C)
-    val Slate100 = Color(0xFFE6EDF7)
-    val Slate400 = Color(0xFF8A9BB5)
-    val Slate700 = Color(0xFF3B4A63)
+    // Ink (dark backgrounds)
+    val Navy950 = Color(0xFF09151A)
+    val Navy900 = Color(0xFF0E1C22)
+    val Navy800 = Color(0xFF15272E)
+    val Navy700 = Color(0xFF1C333B)
+    val Navy600 = Color(0xFF26434D)
+    // Teal and sand, the realm colours
+    val Teal = Color(0xFF4F7F89)
+    val TealDeep = Color(0xFF34636C)
+    val Sand = Color(0xFFD9D2C7)
+    val Ink = Color(0xFF0E1C22)
+    // Accents (names kept for compatibility across screens)
+    val Blue500 = Color(0xFF7DB4BE)
+    val Blue300 = Color(0xFFA9D3DA)
+    val Blue700 = Color(0xFF3E6F79)
+    val Green400 = Color(0xFF7BD3B4)
+    val Green700 = Color(0xFF2F8A6E)
+    val Amber = Color(0xFFE8C36A)
+    val Orange = Color(0xFFE8935A)
+    val Red = Color(0xFFE86A6A)
+    val Slate100 = Color(0xFFE8EEF0)
+    val Slate400 = Color(0xFF9DB3B9)
+    val Slate700 = Color(0xFF35515A)
 }
 
 fun RiskLevel.color(): Color = when (this) {
@@ -41,14 +48,15 @@ fun RiskLevel.color(): Color = when (this) {
 
 private val DarkScheme = darkColorScheme(
     primary = PgColors.Blue500,
-    onPrimary = Color.White,
-    primaryContainer = PgColors.Blue700,
+    onPrimary = PgColors.Ink,
+    primaryContainer = PgColors.Teal,
     onPrimaryContainer = Color.White,
     secondary = PgColors.Green400,
-    onSecondary = PgColors.Navy950,
-    secondaryContainer = Color(0xFF0F3B33),
+    onSecondary = PgColors.Ink,
+    secondaryContainer = Color(0xFF1F4A44),
     onSecondaryContainer = PgColors.Green400,
-    tertiary = PgColors.Blue300,
+    tertiary = PgColors.Sand,
+    onTertiary = PgColors.Ink,
     background = PgColors.Navy900,
     onBackground = PgColors.Slate100,
     surface = PgColors.Navy900,
@@ -56,38 +64,39 @@ private val DarkScheme = darkColorScheme(
     surfaceVariant = PgColors.Navy700,
     onSurfaceVariant = PgColors.Slate400,
     surfaceContainerLowest = PgColors.Navy950,
-    surfaceContainerLow = Color(0xFF0D1A2E),
+    surfaceContainerLow = Color(0xFF11222A),
     surfaceContainer = PgColors.Navy800,
     surfaceContainerHigh = PgColors.Navy700,
     surfaceContainerHighest = PgColors.Navy600,
     outline = PgColors.Slate700,
     outlineVariant = PgColors.Navy600,
     error = PgColors.Red,
-    onError = Color.White,
+    onError = PgColors.Ink,
 )
 
 private val LightScheme = lightColorScheme(
     primary = PgColors.Blue700,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD9E6FF),
-    onPrimaryContainer = Color(0xFF0B2A5C),
+    primaryContainer = PgColors.Teal,
+    onPrimaryContainer = Color.White,
     secondary = PgColors.Green700,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFCFF5E8),
-    onSecondaryContainer = Color(0xFF053D2D),
-    background = Color(0xFFF5F8FC),
-    onBackground = Color(0xFF0E1A2B),
-    surface = Color(0xFFF5F8FC),
-    onSurface = Color(0xFF0E1A2B),
-    surfaceVariant = Color(0xFFE3EAF4),
-    onSurfaceVariant = Color(0xFF4A5A72),
+    secondaryContainer = Color(0xFFD3EEE4),
+    onSecondaryContainer = Color(0xFF0D3B2E),
+    tertiary = PgColors.TealDeep,
+    background = Color(0xFFF2EEE8),
+    onBackground = PgColors.Ink,
+    surface = Color(0xFFF2EEE8),
+    onSurface = PgColors.Ink,
+    surfaceVariant = Color(0xFFE4DED5),
+    onSurfaceVariant = Color(0xFF4C5D62),
     surfaceContainerLowest = Color.White,
-    surfaceContainerLow = Color(0xFFF0F4FA),
-    surfaceContainer = Color(0xFFE9EFF7),
-    surfaceContainerHigh = Color(0xFFE1E8F2),
-    surfaceContainerHighest = Color(0xFFD8E0EC),
-    outline = Color(0xFF8A99B0),
-    error = Color(0xFFD32F45),
+    surfaceContainerLow = Color(0xFFF7F4EF),
+    surfaceContainer = Color(0xFFEAE4DB),
+    surfaceContainerHigh = Color(0xFFE2DBD0),
+    surfaceContainerHighest = Color(0xFFD9D2C7),
+    outline = Color(0xFF8C9A9E),
+    error = Color(0xFFC0392B),
 )
 
 private val PgTypography = Typography().let { t ->

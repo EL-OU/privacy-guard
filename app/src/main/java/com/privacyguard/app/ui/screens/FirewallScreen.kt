@@ -67,6 +67,9 @@ import com.privacyguard.app.ui.components.LoadingBox
 import com.privacyguard.app.ui.components.PgCard
 import com.privacyguard.app.ui.components.ScreenScaffold
 import com.privacyguard.app.ui.components.Tag
+import com.privacyguard.app.ui.components.SpeechBubble
+import com.privacyguard.app.ui.components.Wardrion
+import com.privacyguard.app.ui.components.WardrionMood
 import com.privacyguard.app.ui.components.rememberSnackbarHost
 import com.privacyguard.app.ui.theme.PgColors
 import com.privacyguard.app.ui.util.SystemIntents
@@ -147,7 +150,7 @@ fun FirewallScreen(vm: FirewallViewModel, onOpenLog: () -> Unit, onOpenNetwork: 
             item {
                 PgCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconBubble(Icons.Outlined.Shield, if (status.running) PgColors.Green400 else MaterialTheme.colorScheme.onSurfaceVariant, 48.dp)
+                        Wardrion(if (status.running) WardrionMood.GUARDING else WardrionMood.SLEEPING, size = 88.dp)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.firewall_protection), style = MaterialTheme.typography.titleMedium)
@@ -173,6 +176,11 @@ fun FirewallScreen(vm: FirewallViewModel, onOpenLog: () -> Unit, onOpenNetwork: 
                             },
                         )
                     }
+                    Spacer(Modifier.height(8.dp))
+                    SpeechBubble(
+                        if (status.running) stringResource(R.string.msg_fw_on, status.blockedOnNetwork) else stringResource(R.string.msg_fw_off),
+                        Modifier.fillMaxWidth(),
+                    )
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Tag(stringResource(R.string.blocked_today, blockedToday), PgColors.Orange)

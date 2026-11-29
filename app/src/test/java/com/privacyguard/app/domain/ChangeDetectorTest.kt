@@ -43,3 +43,17 @@ class ChangeDetectorTest {
         assertTrue(ChangeDetector.diff(s.associateBy { it.packageName }, s).isEmpty)
     }
 }
+
+class SpecialTokensTest {
+    @Test
+    fun specialAccessBecomesSensitiveTokens() {
+        val t = SpecialTokens.of(SpecialAccess(accessibilityEnabled = true, deviceAdminActive = true))
+        assertEquals(setOf(SpecialTokens.ACCESSIBILITY, SpecialTokens.DEVICE_ADMIN), t)
+        assertTrue(t.all { PermissionCatalog.isSensitive(it) })
+        val d = ChangeDetector.diff(
+            mapOf("a" to SnapshotData("a", "A", 1, emptySet())),
+            listOf(SnapshotData("a", "A", 1, setOf(SpecialTokens.NOTIFICATION_LISTENER))),
+        )
+        assertEquals(SpecialTokens.NOTIFICATION_LISTENER, d.permissionChanges.single().permission)
+    }
+}

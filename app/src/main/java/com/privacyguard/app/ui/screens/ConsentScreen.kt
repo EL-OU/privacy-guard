@@ -31,6 +31,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.privacyguard.app.R
 import com.privacyguard.app.ui.components.IconBubble
+import com.privacyguard.app.ui.components.SpeechBubble
+import com.privacyguard.app.ui.components.Wardrion
+import com.privacyguard.app.ui.components.WardrionMood
 import com.privacyguard.app.ui.theme.PgColors
 
 /** First-launch consent: states exactly what the app reads, and that nothing leaves the device. */
@@ -41,9 +44,10 @@ fun ConsentScreen(onAccept: () -> Unit) {
             Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            IconBubble(Icons.Outlined.Shield, PgColors.Blue500, 72.dp)
+            Wardrion(WardrionMood.CHEER, Modifier.align(Alignment.CenterHorizontally), size = 170.dp)
             Text(stringResource(R.string.consent_title), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
+            SpeechBubble(stringResource(R.string.msg_intro), Modifier.fillMaxWidth())
             Text(stringResource(R.string.consent_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             ConsentPoint(Icons.Outlined.PhoneAndroid, R.string.consent_local_title, R.string.consent_local_text)
             ConsentPoint(Icons.Outlined.CloudOff, R.string.consent_no_internet_title, R.string.consent_no_internet_text)
