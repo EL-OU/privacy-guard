@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat theme is required for AppCompat's per-app language support on Android 10-12.
+         All visible UI is drawn by Jetpack Compose / Material 3. -->
+    <style name="Theme.PrivacyGuard" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/navy_900</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">@color/blue_500</item>
+        <item name="colorAccent">@color/green_400</item>
+    </style>
+</resources>

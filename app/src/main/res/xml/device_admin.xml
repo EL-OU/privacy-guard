@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No legacy device-admin policies. Permission policies are only available when the app
+     is provisioned as Device Owner, which requires an explicit adb command by the owner. -->
+<device-admin>
+    <uses-policies />
+</device-admin>
