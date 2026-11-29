@@ -188,6 +188,7 @@
     <string name="msg_critical">%1$d apps hold powerful access. Let\'s review them together!</string>
     <string name="msg_fw_off">My shield is resting. Turn on the firewall to block apps you don\'t trust.</string>
     <string name="msg_fw_on">My shield is raised: %1$d apps are cut off on this network.</string>
+    <string name="msg_fw_ready">My shield is ready. Choose the apps below that I should cut off.</string>
     <string name="msg_intro">I\'m Wardrion, guardian of your digital realm. I watch over your apps right here on your phone, and nothing ever leaves it.</string>
     <string name="msg_new_alerts">You have %1$d new alerts from me.</string>
     <string name="msg_review_high">I\'ve spotted %1$d apps worth a closer look.</string>

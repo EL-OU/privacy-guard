@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.privacyguard.app.ui.screens
 
 import android.Manifest
@@ -158,7 +160,7 @@ fun SettingsScreen(
                             FilterChip(selected = s.logRetentionDays == d, onClick = { vm.update { it.copy(logRetentionDays = d) } }, label = { Text(stringResource(R.string.days_fmt, d)) })
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(onClick = onOpenLog) { Text(stringResource(R.string.activity_log)) }
                         TextButton(onClick = { context.openSafely(SystemIntents.vpnSettings()) }) { Text(stringResource(R.string.always_on)) }
                     }

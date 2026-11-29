@@ -246,4 +246,5 @@ S = {
 "notif_permission_text": 'Allow notifications so I can tell you when an app gains new powers or a risky app arrives.',
 "allow": 'Allow',
 "not_now": 'Not now',
+"msg_fw_ready": "My shield is ready. Choose the apps below that I should cut off.",
 }

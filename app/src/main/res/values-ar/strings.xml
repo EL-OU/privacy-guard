@@ -187,6 +187,7 @@
     <string name="msg_critical">%1$d تطبيق يملك صلاحيات قوية. لنراجعها معًا!</string>
     <string name="msg_fw_off">درعي في استراحة. شغّل جدار الحماية لحظر التطبيقات التي لا تثق بها.</string>
     <string name="msg_fw_on">درعي مرفوع: %1$d تطبيق مقطوع عن هذه الشبكة.</string>
+    <string name="msg_fw_ready">درعي جاهز. اختر من الأسفل التطبيقات التي تريدني أن أقطعها.</string>
     <string name="msg_intro">أنا Wardrion، حارس عالمك الرقمي. أراقب تطبيقاتك هنا على هاتفك، ولا يغادره أي شيء أبدًا.</string>
     <string name="msg_new_alerts">لديك %1$d تنبيه جديد مني.</string>
     <string name="msg_review_high">لاحظت %1$d تطبيق يستحق نظرة أقرب.</string>

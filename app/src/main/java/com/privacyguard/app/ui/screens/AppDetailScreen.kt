@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.privacyguard.app.ui.screens
 
 import android.app.admin.DevicePolicyManager
@@ -276,7 +278,7 @@ fun AppDetailScreen(packageName: String, onBack: () -> Unit) {
                     KeyValueRow(stringResource(R.string.internet_permission), stringResource(if (app.hasInternet) R.string.yes else R.string.no))
                     if (app.hasInternet) {
                         Spacer(Modifier.height(6.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilterChip(
                                 selected = rule?.blockWifi == true,
                                 onClick = { vm.setRule(!(rule?.blockWifi ?: false), rule?.blockMobile ?: false) },

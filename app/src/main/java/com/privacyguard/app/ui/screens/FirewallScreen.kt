@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.privacyguard.app.ui.screens
 
 import android.app.Activity
@@ -6,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -178,16 +181,20 @@ fun FirewallScreen(vm: FirewallViewModel, onOpenLog: () -> Unit, onOpenNetwork: 
                     }
                     Spacer(Modifier.height(8.dp))
                     SpeechBubble(
-                        if (status.running) stringResource(R.string.msg_fw_on, status.blockedOnNetwork) else stringResource(R.string.msg_fw_off),
+                        when {
+                            !status.running -> stringResource(R.string.msg_fw_off)
+                            status.blockedOnNetwork == 0 -> stringResource(R.string.msg_fw_ready)
+                            else -> stringResource(R.string.msg_fw_on, status.blockedOnNetwork)
+                        },
                         Modifier.fillMaxWidth(),
                     )
                     Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Tag(stringResource(R.string.blocked_today, blockedToday), PgColors.Orange)
                         Tag(stringResource(R.string.no_external_server), PgColors.Green400)
                     }
                     Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         AssistChip(onClick = onOpenLog, label = { Text(stringResource(R.string.activity_log)) }, leadingIcon = { Icon(Icons.Outlined.History, null, Modifier.size(18.dp)) })
                         AssistChip(onClick = onOpenNetwork, label = { Text(stringResource(R.string.network_monitor)) }, leadingIcon = { Icon(Icons.Outlined.DataUsage, null, Modifier.size(18.dp)) })
                         AssistChip(onClick = { context.openSafely(SystemIntents.vpnSettings()) }, label = { Text(stringResource(R.string.always_on)) }, leadingIcon = { Icon(Icons.Outlined.VpnKey, null, Modifier.size(18.dp)) })
@@ -276,7 +283,7 @@ private fun FirewallAppRow(row: FirewallRow, onOpenApp: () -> Unit, onChange: (B
             }
         }
         Spacer(Modifier.height(6.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = wifi, onClick = { onChange(!wifi, mobile) },
                 label = { Text(stringResource(R.string.block_wifi)) },

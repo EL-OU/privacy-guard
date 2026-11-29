@@ -246,4 +246,5 @@ S = {
 "notif_permission_text": "Autorisez les notifications pour que je vous avertisse quand une application obtient de nouveaux pouvoirs ou qu'une application risquée arrive.",
 "allow": 'Autoriser',
 "not_now": 'Plus tard',
+"msg_fw_ready": "Mon bouclier est prêt. Choisissez ci-dessous les applications à couper.",
 }

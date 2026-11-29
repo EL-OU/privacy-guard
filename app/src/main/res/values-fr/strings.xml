@@ -187,6 +187,7 @@
     <string name="msg_critical">%1$d applications détiennent des accès puissants. Examinons-les ensemble !</string>
     <string name="msg_fw_off">Mon bouclier se repose. Activez le pare-feu pour bloquer les applications douteuses.</string>
     <string name="msg_fw_on">Mon bouclier est levé : %1$d applications sont coupées sur ce réseau.</string>
+    <string name="msg_fw_ready">Mon bouclier est prêt. Choisissez ci-dessous les applications à couper.</string>
     <string name="msg_intro">Je suis Wardrion, gardien de votre royaume numérique. Je veille sur vos applications directement sur votre téléphone, et rien n\'en sort jamais.</string>
     <string name="msg_new_alerts">Vous avez %1$d nouvelles alertes de ma part.</string>
     <string name="msg_review_high">J\'ai repéré %1$d applications qui méritent un coup d\'œil.</string>
