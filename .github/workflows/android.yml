@@ -76,7 +76,7 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab dist/Wardrion-release.aab
           gh release create "build-${GITHUB_RUN_NUMBER}" dist/*.apk dist/*.aab \
             --title "Wardrion build ${GITHUB_RUN_NUMBER}" \
-            --notes "Automated build of ${GITHUB_SHA}. The release APK is R8-optimized and signed with the CI debug key unless keystore.properties is configured. Install with: adb install -r Wardrion-release.apk" \
+            --notes "Version 1.0.${GITHUB_RUN_NUMBER} (code ${GITHUB_RUN_NUMBER}). Upload Wardrion-release.aab to Google Play. Install Wardrion-release.apk on a phone to test." \
             --latest
 
       - name: Store APKs on the apk-builds branch

@@ -1,0 +1,52 @@
+name: Create upload key (run once)
+
+# Run this ONCE from the Actions tab. It creates your Google Play upload key and gives
+# you the three values to save as repository secrets. Download the result, add the
+# secrets, keep a copy of the files somewhere safe offline, then delete the artifact.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create-key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Generate the upload key
+        run: |
+          set -e
+          umask 077
+          mkdir out
+          PASS=$(openssl rand -base64 48 | tr -dc 'A-Za-z0-9' | head -c 32)
+          keytool -genkeypair -keystore out/wardrion-upload.jks -alias wardrion \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=Wardrion, O=EL-OU" >/dev/null 2>&1
+          base64 -w0 out/wardrion-upload.jks > out/RELEASE_KEYSTORE_BASE64.txt
+          printf '%s' "$PASS" > out/RELEASE_KEYSTORE_PASSWORD.txt
+          printf 'wardrion' > out/RELEASE_KEY_ALIAS.txt
+          cat > out/README.txt <<'TXT'
+          Wardrion upload key
+          ===================
+          1. In GitHub: Settings > Secrets and variables > Actions > New repository secret.
+             Create three secrets, each named like the .txt file, with the file's text as value:
+               RELEASE_KEYSTORE_BASE64, RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS
+          2. Keep wardrion-upload.jks and the password somewhere safe (password manager,
+             private cloud drive). If you lose them you must ask Google Play support to reset
+             the upload key.
+          3. Delete this artifact from the workflow run page.
+          TXT
+          echo "Upload key created. Download the 'wardrion-upload-key' artifact below."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wardrion-upload-key
+          path: out/
+          retention-days: 1
