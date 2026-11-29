@@ -27,8 +27,27 @@ jobs:
       - name: Lint
         run: ./gradlew --no-daemon lintDebug
 
-      - name: Build debug and release APKs
-        run: ./gradlew --no-daemon assembleDebug assembleRelease
+      - name: Configure release signing (uses repository secrets when present)
+        env:
+          KS: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+            {
+              echo "storeFile=$RUNNER_TEMP/release.jks"
+              echo "storePassword=$KS_PASS"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KS_PASS"
+            } > keystore.properties
+            echo "Signing with the release key from repository secrets."
+          else
+            echo "::warning::No RELEASE_KEYSTORE_BASE64 secret: release APK is signed with a temporary debug key."
+          fi
+
+      - name: Build APKs and Play Store bundle
+        run: ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease
 
       - uses: actions/upload-artifact@v4
         with:
@@ -36,6 +55,7 @@ jobs:
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -53,7 +73,8 @@ jobs:
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/PrivacyGuard-release.apk
           cp app/build/outputs/apk/debug/app-debug.apk dist/PrivacyGuard-debug.apk
-          gh release create "build-${GITHUB_RUN_NUMBER}" dist/*.apk \
+          cp app/build/outputs/bundle/release/app-release.aab dist/PrivacyGuard-release.aab
+          gh release create "build-${GITHUB_RUN_NUMBER}" dist/*.apk dist/*.aab \
             --title "Privacy Guard build ${GITHUB_RUN_NUMBER}" \
             --notes "Automated build of ${GITHUB_SHA}. The release APK is R8-optimized and signed with the CI debug key unless keystore.properties is configured. Install with: adb install -r PrivacyGuard-release.apk" \
             --latest
@@ -65,6 +86,6 @@ jobs:
           git init -q -b apk-builds
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add *.apk
+          git add *.apk *.aab
           git commit -q -m "APKs built from ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk-builds
