@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,3 +44,27 @@ jobs:
           path: |
             app/build/reports/tests/
             app/build/reports/lint-results-debug.html
+
+      - name: Publish APKs as a GitHub Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/PrivacyGuard-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/PrivacyGuard-debug.apk
+          gh release create "build-${GITHUB_RUN_NUMBER}" dist/*.apk \
+            --title "Privacy Guard build ${GITHUB_RUN_NUMBER}" \
+            --notes "Automated build of ${GITHUB_SHA}. The release APK is R8-optimized and signed with the CI debug key unless keystore.properties is configured. Install with: adb install -r PrivacyGuard-release.apk" \
+            --latest
+
+      - name: Store APKs on the apk-builds branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd dist
+          git init -q -b apk-builds
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add *.apk
+          git commit -q -m "APKs built from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk-builds
