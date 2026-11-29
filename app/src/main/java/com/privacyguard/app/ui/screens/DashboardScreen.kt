@@ -90,6 +90,9 @@ fun DashboardScreen(
             if (scanning) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
 
             item {
+                Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
+            }
+            item {
                 PgCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ScoreGauge(s.deviceScore, s.deviceLevel)

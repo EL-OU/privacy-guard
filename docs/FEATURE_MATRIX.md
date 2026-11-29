@@ -30,7 +30,7 @@ Legend:
 |---|---|---|
 | 13 groups with apps holding each permission | ✅ | |
 | Open the right system screen to change a permission | ✅ | App details / app notification settings / privacy settings |
-| Revoke another app's permission directly | ⚠️ / 🛡️ | Impossible for ordinary apps (requires the signature permission `REVOKE_RUNTIME_PERMISSIONS`). As Device Owner, Privacy Guard denies via `setPermissionGrantState` and verifies the result |
+| Revoke another app's permission directly | ⚠️ / 🛡️ | Impossible for ordinary apps (requires the signature permission `REVOKE_RUNTIME_PERMISSIONS`). As Device Owner, Wardrion denies via `setPermissionGrantState` and verifies the result |
 | Clipboard access | ⚠️ | Android 10+ blocks background reads; Android 12+ shows its own toast. No API reveals which app read it, so the app explains this instead of showing fake data |
 
 The app never claims a permission was revoked: without Device Owner it only opens the settings page; with
@@ -45,7 +45,7 @@ Device Owner it reads the state back and reports *applied* or *rejected*.
 | DNS handling | 🔑 | Locally generated NXDOMAIN for blocked apps (IPv4 and IPv6) |
 | Blocked connection attempts log | 🔑 | UID attribution via `getConnectionOwnerUid`; DNS names recorded |
 | Enable/disable, always-on, restart after reboot | 🔑 | |
-| No external server | ✅ | Privacy Guard has no `INTERNET` permission |
+| No external server | ✅ | Wardrion has no `INTERNET` permission |
 | Wi-Fi / mobile / background data per app | 🔑 | `NetworkStatsManager` with Usage access |
 | Running alongside another VPN | ⚠️ | Android allows one active VPN; enabling another one stops the firewall (`onRevoke`) and the user is notified |
 | Blocking certain system traffic | ⚠️ | Traffic sent by shared system UIDs (e.g. download manager, media server) or by the OS itself cannot be attributed to the requesting app. Some OEMs exempt specific system apps from VPN routing |

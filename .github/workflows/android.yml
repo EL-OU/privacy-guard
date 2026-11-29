@@ -1,4 +1,4 @@
-name: Build Privacy Guard
+name: Build Wardrion
 
 on:
   push:
@@ -51,7 +51,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: privacy-guard-apks
+          name: wardrion-apks
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
@@ -71,12 +71,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/PrivacyGuard-release.apk
-          cp app/build/outputs/apk/debug/app-debug.apk dist/PrivacyGuard-debug.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/PrivacyGuard-release.aab
+          cp app/build/outputs/apk/release/app-release.apk dist/Wardrion-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Wardrion-debug.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/Wardrion-release.aab
           gh release create "build-${GITHUB_RUN_NUMBER}" dist/*.apk dist/*.aab \
-            --title "Privacy Guard build ${GITHUB_RUN_NUMBER}" \
-            --notes "Automated build of ${GITHUB_SHA}. The release APK is R8-optimized and signed with the CI debug key unless keystore.properties is configured. Install with: adb install -r PrivacyGuard-release.apk" \
+            --title "Wardrion build ${GITHUB_RUN_NUMBER}" \
+            --notes "Automated build of ${GITHUB_SHA}. The release APK is R8-optimized and signed with the CI debug key unless keystore.properties is configured. Install with: adb install -r Wardrion-release.apk" \
             --latest
 
       - name: Store APKs on the apk-builds branch

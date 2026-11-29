@@ -21,7 +21,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.privacyguard.app"
+        applicationId = "com.wardrion.app"
         minSdk = 29
         targetSdk = 36
         versionCode = 1

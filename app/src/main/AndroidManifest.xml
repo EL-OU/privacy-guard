@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Privacy Guard deliberately does NOT request android.permission.INTERNET.
+  Wardrion deliberately does NOT request android.permission.INTERNET.
   The firewall's VPN interface is a local black hole: it never forwards traffic anywhere,
   so the app has no technical ability to send data off the device.
 -->

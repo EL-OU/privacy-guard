@@ -185,7 +185,7 @@ fun SettingsScreen(
                         Tag(stringResource(if (deviceOwner) R.string.enabled else R.string.not_enabled), if (deviceOwner) PgColors.Green400 else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (!deviceOwner) {
-                        Text("adb shell dpm set-device-owner ${BuildConfig.APPLICATION_ID}/.admin.PrivacyGuardAdminReceiver", style = MonoSmall, modifier = Modifier.padding(top = 6.dp))
+                        Text("adb shell dpm set-device-owner ${BuildConfig.APPLICATION_ID}/com.privacyguard.app.admin.PrivacyGuardAdminReceiver", style = MonoSmall, modifier = Modifier.padding(top = 6.dp))
                     } else {
                         TextButton(onClick = { confirm = R.string.clear_device_owner_confirm }) { Text(stringResource(R.string.clear_device_owner)) }
                     }
@@ -196,8 +196,8 @@ fun SettingsScreen(
             item {
                 PgCard {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { jsonLauncher.launch("privacy-guard-report-$stamp.json") }) { Text(stringResource(R.string.export_json)) }
-                        OutlinedButton(onClick = { csvLauncher.launch("privacy-guard-report-$stamp.csv") }) { Text(stringResource(R.string.export_csv)) }
+                        OutlinedButton(onClick = { jsonLauncher.launch("wardrion-report-$stamp.json") }) { Text(stringResource(R.string.export_json)) }
+                        OutlinedButton(onClick = { csvLauncher.launch("wardrion-report-$stamp.csv") }) { Text(stringResource(R.string.export_csv)) }
                     }
                     Text(stringResource(R.string.export_note), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -211,6 +211,8 @@ fun SettingsScreen(
 
             item { SectionHeader(stringResource(R.string.privacy_of_this_app)) }
             item {
+                Text(stringResource(R.string.app_name) + " · " + stringResource(R.string.app_tagline), style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(8.dp))
                 InfoBanner(stringResource(R.string.privacy_statement))
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.version_label, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

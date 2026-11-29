@@ -1,10 +1,13 @@
-# Privacy Guard
+# Wardrion
+
+*Guardian of the digital realm*
+
 
 An Android privacy and permission manager with a no-root, on-device firewall.
 Kotlin · Jetpack Compose · MVVM · Room · Coroutines/Flow · WorkManager · VpnService.
 Minimum Android 10 (API 29), target/compile SDK 36. English, French and Arabic (full RTL).
 
-**Privacy Guard does not request the `INTERNET` permission.** It cannot send anything off the device:
+**Wardrion does not request the `INTERNET` permission.** It cannot send anything off the device:
 there are no analytics, no ads, no crash reporting, and the firewall VPN is a local black hole.
 
 | Module | What it does |
@@ -46,7 +49,7 @@ authorization, are limited by Android, or need Device Owner.
 ### Option C — GitHub Actions (no local SDK needed)
 
 Push this folder to a GitHub repository. `.github/workflows/android.yml` runs unit tests and lint, then builds
-debug and release APKs and attaches them to the run as the **privacy-guard-apks** artifact.
+debug and release APKs and attaches them to the run as the **wardrion-apks** artifact.
 
 ### Release signing
 
@@ -82,7 +85,7 @@ are only requested when you use the related feature:
 | Authorization | Needed for | How it's granted |
 |---|---|---|
 | VPN | Firewall | System dialog when you turn the firewall on |
-| Usage access | Data usage, background activity | Settings → Usage access → Privacy Guard |
+| Usage access | Data usage, background activity | Settings → Usage access → Wardrion |
 | Notifications (Android 13+) | Alerts, firewall status | Settings screen → *Allow notifications* |
 | Device Owner (advanced) | Policy-based permission denial | `adb` only, see below |
 
@@ -91,7 +94,7 @@ are only requested when you use the related feature:
 On a device **with no accounts added** (typically a freshly reset phone or an emulator):
 
 ```bash
-adb shell dpm set-device-owner com.privacyguard.app/.admin.PrivacyGuardAdminReceiver
+adb shell dpm set-device-owner com.wardrion.app/com.privacyguard.app.admin.PrivacyGuardAdminReceiver
 ```
 
 The app's report screen then shows *Deny / Give back control* per runtime permission, applied through

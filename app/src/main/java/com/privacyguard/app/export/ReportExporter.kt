@@ -34,7 +34,7 @@ class ReportExporter(private val context: Context) {
             SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(ts))
 
         fun toJson(reports: List<AppReport>, now: Long): JSONObject = JSONObject().apply {
-            put("generator", "Privacy Guard ${BuildConfig.VERSION_NAME}")
+            put("generator", "Wardrion ${BuildConfig.VERSION_NAME}")
             put("generatedAt", iso(now))
             put("deviceRiskScore", RiskEngine.deviceScore(reports.map { it.risk.score }))
             put("note", "Permission-based privacy exposure heuristic. A high score is not a malware verdict.")

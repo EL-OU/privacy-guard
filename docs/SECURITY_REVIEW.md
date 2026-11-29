@@ -12,7 +12,7 @@
    verified by reading back `getPermissionGrantState`. Unobservable data (clipboard, other apps' app-ops) is
    explained rather than faked.
 
-## Permissions requested by Privacy Guard
+## Permissions requested by Wardrion
 
 | Permission | Why | Risk & mitigation |
 |---|---|---|
@@ -57,8 +57,8 @@ and malformed input and verify IP/UDP checksums of generated replies.
 
 | Threat | Mitigation |
 |---|---|
-| Privacy Guard itself leaking data | No network permission; no third-party SDKs; backups disabled |
-| Another app reading Privacy Guard's data | Sandbox; no exported providers; no world-readable files |
+| Wardrion itself leaking data | No network permission; no third-party SDKs; backups disabled |
+| Another app reading Wardrion's data | Sandbox; no exported providers; no world-readable files |
 | Spoofed intents to the VPN service | Exported only with `BIND_VPN_SERVICE` |
 | Firewall bypass during reconfiguration | New tunnel established before the old one closes |
 | Firewall silently stopping | `onRevoke` disables the setting, updates status and notifies the user |
@@ -76,6 +76,6 @@ and malformed input and verify IP/UDP checksums of generated replies.
   2. Block a browser on Wi-Fi → pages fail immediately; log shows DNS lookups attributed to the browser.
   3. Switch to mobile data → browser works (rule is Wi-Fi only); block mobile too → fails.
   4. Unblocked apps keep working throughout; `adb shell dumpsys connectivity` shows the VPN applies only to blocked UIDs.
-  5. Turn on another VPN app → Privacy Guard notifies that the firewall stopped.
+  5. Turn on another VPN app → Wardrion notifies that the firewall stopped.
   6. Reboot with Always-on VPN enabled → firewall restarts.
 - **Lint:** `./gradlew lintDebug`.

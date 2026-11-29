@@ -43,6 +43,7 @@ fun ConsentScreen(onAccept: () -> Unit) {
         ) {
             IconBubble(Icons.Outlined.Shield, PgColors.Blue500, 72.dp)
             Text(stringResource(R.string.consent_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
             Text(stringResource(R.string.consent_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             ConsentPoint(Icons.Outlined.PhoneAndroid, R.string.consent_local_title, R.string.consent_local_text)
             ConsentPoint(Icons.Outlined.CloudOff, R.string.consent_no_internet_title, R.string.consent_no_internet_text)
