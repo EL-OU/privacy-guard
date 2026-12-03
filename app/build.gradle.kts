@@ -44,6 +44,9 @@ android {
 
     buildTypes {
         release {
+            // Puts native debug symbols in the .aab, so Play can symbolicate crashes and
+            // stops warning that symbols are missing (the native code is from AndroidX).
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
