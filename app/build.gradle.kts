@@ -19,6 +19,8 @@ val hasReleaseKey = keystoreProps.getProperty("storeFile") != null
 android {
     namespace = "com.privacyguard.app"
     compileSdk = 36
+    // Needed only to extract native debug symbols from AndroidX's prebuilt .so files.
+    ndkVersion = "27.0.12077973"
 
     defaultConfig {
         applicationId = "com.wardrion.app"
