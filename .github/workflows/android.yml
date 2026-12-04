@@ -78,7 +78,7 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk dist/Wardrion-debug.apk
           cp app/build/outputs/bundle/release/app-release.aab dist/Wardrion-release.aab
           gh release create "build-${GITHUB_RUN_NUMBER}" dist/*.apk dist/*.aab \
-            --title "Wardrion build ${GITHUB_RUN_NUMBER}" \
+            --title "Wardrion 1.0.${GITHUB_RUN_NUMBER}$(cat version-suffix.txt 2>/dev/null | tr -d '[:space:]')" \
             --notes "Version 1.0.${GITHUB_RUN_NUMBER} (code ${GITHUB_RUN_NUMBER}). Upload Wardrion-release.aab to Google Play. Install Wardrion-release.apk on a phone to test." \
             --latest
 

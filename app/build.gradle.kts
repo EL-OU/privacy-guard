@@ -29,7 +29,9 @@ android {
         // Every CI build gets a higher versionCode, which Google Play requires for each upload.
         val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionCode = buildNumber
-        versionName = "1.0.$buildNumber"
+        // Optional label such as "-alpha" from version-suffix.txt at the project root.
+        val suffix = rootProject.file("version-suffix.txt").takeIf { it.exists() }?.readText()?.trim().orEmpty()
+        versionName = "1.0.$buildNumber$suffix"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
